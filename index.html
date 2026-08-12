@@ -27,7 +27,13 @@
   .animate-float {
     animation: float 3s ease-in-out infinite;
   }
-  /* Ẩn thanh cuộn nhưng vẫn vuốt được */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  .animate-twinkle {
+    animation: twinkle 1.5s ease-in-out infinite;
+  }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 </style>
@@ -42,9 +48,8 @@
         ✨ Sparkle & Bunny Photobooth ✨
       </div>
       <h1 class="font-cute text-4xl font-bold text-gray-800 mb-1">Góc Sống ảo</h1>
-      <p class="text-xs text-gray-400 mb-6 uppercase tracking-widest">Nhiều hiệu ứng lấp lánh & tai thỏ xinh xắn</p>
+      <p class="text-xs text-gray-400 mb-6 uppercase tracking-widest">Hiệu ứng trực tiếp cực lung linh</p>
 
-      <!-- Khung trang trí -->
       <div class="w-64 aspect-[3/4] rounded-3xl bg-gradient-to-tr from-pink-200 via-purple-200 to-rose-200 p-2 shadow-inner mb-8 relative flex items-center justify-center overflow-hidden border-4 border-white">
         <div class="absolute inset-2 rounded-2xl bg-white/90 flex flex-col items-center justify-center text-pink-400">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-2 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -83,13 +88,33 @@
         <video id="video" autoplay playsinline muted class="w-full h-full object-cover"></video>
         <canvas id="canvas" class="hidden"></canvas>
         
+        <!-- Lớp phủ hiệu ứng trực tiếp trên màn hình camera -->
+        <div id="live-overlay" class="absolute inset-0 pointer-events-none overflow-hidden hidden">
+          <!-- Tai thỏ hiển thị trực tiếp -->
+          <div id="live-bunny" class="absolute top-[8%] left-1/2 -translate-x-1/2 w-32 h-28 hidden flex justify-between px-2">
+            <div class="w-10 h-24 bg-white border-2 border-pink-300 rounded-full -rotate-12 flex items-center justify-center shadow-lg">
+              <div class="w-5 h-16 bg-pink-200 rounded-full"></div>
+            </div>
+            <div class="w-10 h-24 bg-white border-2 border-pink-300 rounded-full rotate-12 flex items-center justify-center shadow-lg">
+              <div class="w-5 h-16 bg-pink-200 rounded-full"></div>
+            </div>
+          </div>
+          <!-- Sao lấp lánh hiển thị trực tiếp -->
+          <div id="live-sparkles" class="absolute inset-0 hidden">
+            <span class="absolute top-10 left-8 text-2xl animate-twinkle">✨</span>
+            <span class="absolute top-16 right-8 text-3xl animate-twinkle" style="animation-delay: 0.5s;">💫</span>
+            <span class="absolute bottom-12 left-10 text-3xl animate-twinkle" style="animation-delay: 1s;">🌟</span>
+            <span class="absolute bottom-20 right-10 text-2xl animate-twinkle" style="animation-delay: 0.3s;">✨</span>
+          </div>
+        </div>
+        
         <!-- Đếm ngược -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
           <span id="countdown" class="font-cute text-8xl text-white drop-shadow-[0_4px_12px_rgba(236,72,153,0.8)] animate-bounce"></span>
         </div>
       </div>
 
-      <!-- Bộ lọc (Filters) Mở rộng -->
+      <!-- Bộ lọc (Filters) -->
       <div class="flex gap-2 overflow-x-auto py-2 px-1 no-scrollbar" id="filter-row">
         <button class="chip active flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-bold bg-pink-500 text-white shadow-sm transition" data-filter="none">✨ Gốc</button>
         <button class="chip flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm transition" data-filter="softpink">🌸 Hồng Ngọt</button>
@@ -188,7 +213,10 @@
     resultImg: document.getElementById('result-img'),
     btnRetake: document.getElementById('btn-retake'),
     btnDownload: document.getElementById('btn-download'),
-    errorBox: document.getElementById('error-box')
+    errorBox: document.getElementById('error-box'),
+    liveOverlay: document.getElementById('live-overlay'),
+    liveBunny: document.getElementById('live-bunny'),
+    liveSparkles: document.getElementById('live-sparkles')
   };
 
   function showScreen(name){
@@ -255,8 +283,23 @@
       var track = stream.getVideoTracks()[0];
       var settings = track && track.getSettings ? track.getSettings() : {};
       els.video.classList.toggle('scale-x-[-1]', settings.facingMode ? settings.facingMode === 'user' : state.facingMode === 'user');
-      els.video.style.filter = FILTERS[state.filter];
+      applyFilterUI();
     });
+  }
+
+  function applyFilterUI(){
+    els.video.style.filter = FILTERS[state.filter];
+    
+    // Quản lý hiển thị hiệu ứng trực tiếp trên màn hình camera
+    if (state.filter === 'bunny' || state.filter === 'sparkle') {
+      els.liveOverlay.classList.remove('hidden');
+      els.liveBunny.classList.toggle('hidden', state.filter !== 'bunny');
+      els.liveSparkles.classList.toggle('hidden', state.filter !== 'sparkle');
+    } else {
+      els.liveOverlay.classList.add('hidden');
+      els.liveBunny.classList.add('hidden');
+      els.liveSparkles.classList.add('hidden');
+    }
   }
 
   function requestCameraAndEnter(){
@@ -296,7 +339,7 @@
     });
     chip.className = "chip flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-bold bg-pink-500 text-white shadow-sm transition";
     state.filter = chip.getAttribute('data-filter');
-    els.video.style.filter = FILTERS[state.filter];
+    applyFilterUI();
   });
 
   els.modeRow.addEventListener('click', function(e){
@@ -309,7 +352,6 @@
     state.mode = chip.getAttribute('data-mode');
   });
 
-  // Vẽ hình ngôi sao lấp lánh lên canvas
   function drawStar(ctx, cx, cy, spikes, outerRadius, innerRadius) {
     var rot = Math.PI / 2 * 3;
     var x = cx, y = cy;
@@ -332,13 +374,11 @@
     ctx.shadowColor = '#fde047';
     ctx.shadowBlur = 12;
     ctx.fill();
-    ctx.shadowBlur = 0; // reset
+    ctx.shadowBlur = 0;
   }
 
-  // Vẽ tai thỏ đáng yêu lên đỉnh đầu người chụp
   function drawBunnyEars(ctx, w, h) {
     ctx.save();
-    // Tai trái
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = '#f472b6';
     ctx.lineWidth = 8;
@@ -346,19 +386,16 @@
     ctx.ellipse(w * 0.35, h * 0.16, w * 0.08, h * 0.18, -0.15, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
 
-    // Lòng trong tai trái (màu hồng)
     ctx.fillStyle = '#fbcfe8';
     ctx.beginPath();
     ctx.ellipse(w * 0.35, h * 0.16, w * 0.04, h * 0.11, -0.15, 0, Math.PI * 2);
     ctx.fill();
 
-    // Tai phải
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.ellipse(w * 0.65, h * 0.16, w * 0.08, h * 0.18, 0.15, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
 
-    // Lòng trong tai phải
     ctx.fillStyle = '#fbcfe8';
     ctx.beginPath();
     ctx.ellipse(w * 0.65, h * 0.16, w * 0.04, h * 0.11, 0.15, 0, Math.PI * 2);
@@ -382,10 +419,8 @@
     ctx.filter = FILTERS[state.filter];
     ctx.drawImage(els.video, sx, sy, sw, sh, 0, 0, FRAME_W, FRAME_H);
     
-    // Tắt filter trước khi vẽ các hiệu ứng đồ hoạ phụ trợ
     ctx.filter = 'none';
 
-    // Thêm hiệu ứng lấp lánh nếu chọn bộ lọc sparkle
     if (state.filter === 'sparkle') {
       drawStar(ctx, FRAME_W * 0.15, FRAME_H * 0.2, 4, 30, 12);
       drawStar(ctx, FRAME_W * 0.82, FRAME_H * 0.15, 4, 35, 14);
@@ -393,7 +428,6 @@
       drawStar(ctx, FRAME_W * 0.12, FRAME_H * 0.8, 4, 28, 11);
     }
 
-    // Thêm tai thỏ nếu chọn bộ lọc bunny
     if (state.filter === 'bunny') {
       drawBunnyEars(ctx, FRAME_W, FRAME_H);
     }
@@ -485,7 +519,6 @@
     c.width = W; c.height = H;
     var ctx = c.getContext('2d');
 
-    // Background pastel hồng/tím xinh xắn
     var grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, '#fbcfe8'); 
     grad.addColorStop(0.5, '#e9d5ff'); 
@@ -507,7 +540,6 @@
     drawSprocketColumn(ctx, margin + 10, margin, photosBottom, 14, 22, 16);
     drawSprocketColumn(ctx, margin + side + FRAME_W + 10, margin, photosBottom, 14, 22, 16);
 
-    // Footer text
     ctx.fillStyle = '#831843';
     ctx.font = 'bold 36px sans-serif';
     ctx.textAlign = 'center';
