@@ -37,15 +37,15 @@
 </style>
 </head>
 <body class="bg-gradient-to-br from-pink-100 via-purple-50 to-rose-100 min-h-screen min-h-[100dvh] flex flex-col items-center justify-center text-gray-700 p-3 sm:p-4">
-  <div id="app" class="w-full max-w-md bg-white/75 backdrop-blur-xl border border-white/60 shadow-2xl rounded-[32px] flex flex-col overflow-hidden relative min-h-[85vh] sm:min-h-[780px]">
+  <div id="app" class="w-full max-w-md bg-white/80 backdrop-blur-xl border border-white/60 shadow-2xl rounded-[32px] flex flex-col overflow-hidden relative min-h-[85vh] sm:min-h-[780px]">
 
     <!-- START -->
     <div class="screen flex-1 flex flex-col items-center justify-center p-6 text-center" id="start-screen">
       <div class="mb-2 inline-flex items-center gap-2 bg-pink-100/90 text-pink-600 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider shadow-sm animate-float">
-        ✨ Beauty & Face Tracking Photobooth ✨
+        ✨ Beauty · Face Tracking · Soft Skin ✨
       </div>
       <h1 class="font-cute text-4xl font-bold text-gray-800 mb-1">Góc Sống ảo</h1>
-      <p class="text-xs text-gray-400 mb-6 uppercase tracking-widest">Làm mịn da · Theo dõi mặt · Hiệu ứng dễ thương</p>
+      <p class="text-xs text-gray-400 mb-6 uppercase tracking-widest">Làm mịn da · Theo dõi mặt · Filter dễ thương</p>
       <div class="w-64 aspect-[3/4] rounded-3xl bg-gradient-to-tr from-pink-200 via-purple-200 to-rose-200 p-2 shadow-inner mb-8 relative flex items-center justify-center overflow-hidden border-4 border-white">
         <div class="absolute inset-2 rounded-2xl bg-white/90 flex flex-col items-center justify-center text-pink-400">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-2 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -68,7 +68,7 @@
         <div id="shotcount" class="hidden bg-pink-100 text-pink-600 font-bold px-3 py-1 rounded-full text-xs shadow-sm">Tấm 1 / 3</div>
         <div class="text-xs font-bold text-gray-400 tracking-wider">CUTE BEAUTY</div>
         <div class="flex items-center gap-2">
-          <button id="btn-toggle-pro" class="w-9 h-9 rounded-full bg-white/80 shadow-md flex items-center justify-center hover:bg-white active:scale-90 transition">🎨</button>
+          <button id="btn-toggle-pro" class="w-9 h-9 rounded-full bg-white/80 shadow-md flex items-center justify-center hover:bg-white active:scale-90 transition" title="Chỉnh màu & làm mịn">🎨</button>
           <button id="btn-flip" class="w-9 h-9 rounded-full bg-white/80 shadow-md flex items-center justify-center hover:bg-white active:scale-90 transition">
             <svg class="w-4 h-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -83,10 +83,6 @@
         <canvas id="canvas" class="hidden"></canvas>
 
         <div id="live-overlay" class="absolute inset-0 pointer-events-none overflow-hidden hidden">
-          <div id="live-bunny" class="absolute top-[8%] left-1/2 -translate-x-1/2 w-32 h-28 hidden flex justify-between px-2">
-            <div class="w-10 h-24 bg-white border-2 border-pink-300 rounded-full -rotate-12 flex items-center justify-center shadow-lg"><div class="w-5 h-16 bg-pink-200 rounded-full"></div></div>
-            <div class="w-10 h-24 bg-white border-2 border-pink-300 rounded-full rotate-12 flex items-center justify-center shadow-lg"><div class="w-5 h-16 bg-pink-200 rounded-full"></div></div>
-          </div>
           <div id="live-sparkles" class="absolute inset-0 hidden">
             <span class="absolute top-10 left-8 text-2xl animate-twinkle">✨</span>
             <span class="absolute top-16 right-8 text-3xl animate-twinkle" style="animation-delay:.5s">💫</span>
@@ -111,30 +107,33 @@
       </div>
 
       <!-- Pro panel -->
-      <div id="pro-panel" class="hidden bg-white/90 backdrop-blur-md rounded-2xl p-3 my-1 border border-pink-100 shadow-sm space-y-2 text-xs">
+      <div id="pro-panel" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-3 my-1 border border-pink-100 shadow-sm space-y-2 text-xs">
         <div class="flex justify-between font-bold text-pink-600 mb-1">
-          <span>✨ Chỉnh màu & Làm mịn</span>
+          <span>✨ Chỉnh màu & Làm mịn da</span>
           <button id="btn-reset-pro" class="text-gray-400 hover:text-gray-600 underline">Mặc định</button>
         </div>
         <div>
-          <div class="flex justify-between text-gray-500 mb-0.5"><span>Làm mịn da (Smooth)</span><span id="val-smooth">40</span></div>
-          <input type="range" id="range-smooth" min="0" max="80" value="40" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
+          <div class="flex justify-between text-gray-500 mb-0.5">
+            <span>🧴 Làm mịn da (Smooth)</span>
+            <span id="val-smooth">50</span>
+          </div>
+          <input type="range" id="range-smooth" min="0" max="100" value="50" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
         </div>
         <div>
-          <div class="flex justify-between text-gray-500 mb-0.5"><span>Hồng da / Warmth</span><span id="val-warmth">8</span></div>
-          <input type="range" id="range-warmth" min="-40" max="50" value="8" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
+          <div class="flex justify-between text-gray-500 mb-0.5"><span>Hồng da / Warmth</span><span id="val-warmth">10</span></div>
+          <input type="range" id="range-warmth" min="-40" max="50" value="10" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
         </div>
         <div>
-          <div class="flex justify-between text-gray-500 mb-0.5"><span>Độ sáng</span><span id="val-brightness">110</span></div>
-          <input type="range" id="range-brightness" min="85" max="130" value="110" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
+          <div class="flex justify-between text-gray-500 mb-0.5"><span>Độ sáng</span><span id="val-brightness">112</span></div>
+          <input type="range" id="range-brightness" min="85" max="135" value="112" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
         </div>
         <div>
-          <div class="flex justify-between text-gray-500 mb-0.5"><span>Tương phản</span><span id="val-contrast">95</span></div>
-          <input type="range" id="range-contrast" min="80" max="120" value="95" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
+          <div class="flex justify-between text-gray-500 mb-0.5"><span>Tương phản</span><span id="val-contrast">92</span></div>
+          <input type="range" id="range-contrast" min="75" max="120" value="92" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
         </div>
         <div>
-          <div class="flex justify-between text-gray-500 mb-0.5"><span>Bão hòa</span><span id="val-saturate">115</span></div>
-          <input type="range" id="range-saturate" min="80" max="150" value="115" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
+          <div class="flex justify-between text-gray-500 mb-0.5"><span>Bão hòa</span><span id="val-saturate">118</span></div>
+          <input type="range" id="range-saturate" min="80" max="150" value="118" class="w-full h-1.5 bg-pink-100 rounded-lg appearance-none cursor-pointer">
         </div>
       </div>
 
@@ -142,12 +141,17 @@
       <div class="flex gap-2 overflow-x-auto py-1.5 px-1 no-scrollbar" id="filter-row">
         <button class="chip active flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-pink-500 text-white shadow-sm" data-filter="none">✨ Gốc</button>
         <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="softskin">🧴 Soft Skin</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="softglow">🌟 Soft Glow</button>
         <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="peach">🍑 Peach</button>
         <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="milktea">🧋 Milk Tea</button>
-        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="dreamy">☁️ Dreamy</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="cottoncandy">🍬 Cotton Candy</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="angel">👼 Angel Glow</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="lavender">💜 Lavender</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="cherry">🌸 Cherry</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="goldenhour">🌅 Golden Hour</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="pinkmist">🎀 Pink Mist</button>
         <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="fairydust">🧚 Fairy Dust</button>
-        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="rosegold">🌹 Rose Gold</button>
-        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="flowercrown">🌸 Flower Crown</button>
+        <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="flowercrown">🌺 Flower Crown</button>
         <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="catears">🐱 Cat Ears</button>
         <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="bunny">🐰 Bunny</button>
         <button class="chip flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/80 text-gray-600 shadow-sm" data-filter="hearts">💗 Hearts</button>
@@ -194,28 +198,36 @@
   </div>
 
 <script type="module">
-(async function(){
+(async function () {
   "use strict";
 
   const BRAND_TEXT = "✨ CUTE BEAUTY ✨";
   const FRAME_W = 900, FRAME_H = 1200;
 
+  // Filters cần face tracking
+  const TRACKING_FILTERS = new Set(['bunny', 'catears', 'flowercrown', 'hearts']);
+
   // ========== FILTER PRESETS ==========
   const BASE_FILTERS = {
-    none:       { b:105, c:100, s:105, w:5,  sm:20 },
-    softskin:   { b:114, c:90,  s:112, w:12, sm:55 },
-    peach:      { b:112, c:92,  s:120, w:22, sm:45 },
-    milktea:    { b:110, c:94,  s:108, w:18, sm:40 },
-    dreamy:     { b:116, c:88,  s:125, w:10, sm:50 },
-    fairydust:  { b:115, c:90,  s:130, w:8,  sm:48 },
-    rosegold:   { b:110, c:95,  s:118, w:28, sm:42 },
-    flowercrown:{ b:112, c:93,  s:122, w:12, sm:40 },
-    catears:    { b:110, c:95,  s:118, w:10, sm:38 },
-    bunny:      { b:110, c:94,  s:120, w:12, sm:40 },
-    hearts:     { b:111, c:93,  s:122, w:14, sm:42 },
-    sparkle:    { b:110, c:98,  s:128, w:8,  sm:35 },
-    vintage:    { b:102, c:105, s:120, w:32, sm:25 },
-    cool:       { b:106, c:100, s:108, w:-16,sm:30 }
+    none:        { b: 105, c: 100, s: 105, w: 5,  sm: 20 },
+    softskin:    { b: 116, c: 88,  s: 112, w: 14, sm: 70 },
+    softglow:    { b: 118, c: 86,  s: 115, w: 10, sm: 65 },
+    peach:       { b: 114, c: 90,  s: 122, w: 24, sm: 55 },
+    milktea:     { b: 112, c: 92,  s: 108, w: 20, sm: 48 },
+    cottoncandy: { b: 115, c: 88,  s: 128, w: 8,  sm: 58 },
+    angel:       { b: 120, c: 85,  s: 110, w: 6,  sm: 68 },
+    lavender:    { b: 112, c: 90,  s: 118, w: -6, sm: 52 },
+    cherry:      { b: 113, c: 92,  s: 125, w: 16, sm: 50 },
+    goldenhour:  { b: 110, c: 95,  s: 120, w: 32, sm: 45 },
+    pinkmist:    { b: 114, c: 89,  s: 124, w: 18, sm: 60 },
+    fairydust:   { b: 116, c: 88,  s: 130, w: 8,  sm: 55 },
+    flowercrown: { b: 113, c: 91,  s: 122, w: 12, sm: 48 },
+    catears:     { b: 112, c: 93,  s: 118, w: 10, sm: 45 },
+    bunny:       { b: 112, c: 92,  s: 120, w: 12, sm: 48 },
+    hearts:      { b: 113, c: 91,  s: 122, w: 14, sm: 50 },
+    sparkle:     { b: 112, c: 96,  s: 128, w: 8,  sm: 40 },
+    vintage:     { b: 102, c: 105, s: 118, w: 30, sm: 25 },
+    cool:        { b: 107, c: 100, s: 108, w: -18,sm: 30 }
   };
 
   const state = {
@@ -225,11 +237,13 @@
     mode: 'single',
     shots: [],
     busy: false,
-    pro: { b:110, c:95, s:115, w:8, sm:40 },
+    pro: { b: 112, c: 92, s: 118, w: 10, sm: 50 },
     faceLandmarks: null,
     faceBox: null,
     mpReady: false,
-    lastDetectTime: 0
+    lastDetectTime: 0,
+    detectInterval: 70, // ms (~14fps)
+    needTracking: false
   };
 
   // DOM
@@ -240,7 +254,6 @@
     btnStart: document.getElementById('btn-start'),
     video: document.getElementById('video'),
     overlayCanvas: document.getElementById('overlay-canvas'),
-    canvas: document.getElementById('canvas'),
     countdown: document.getElementById('countdown'),
     flash: document.getElementById('flash'),
     shutter: document.getElementById('btn-shutter'),
@@ -255,7 +268,6 @@
     errorBox: document.getElementById('error-box'),
     mpStatus: document.getElementById('mp-status'),
     liveOverlay: document.getElementById('live-overlay'),
-    liveBunny: document.getElementById('live-bunny'),
     liveSparkles: document.getElementById('live-sparkles'),
     liveHearts: document.getElementById('live-hearts'),
     liveFlowers: document.getElementById('live-flowers'),
@@ -299,14 +311,12 @@
       els.mpStatus.textContent = '✅ Face Tracking sẵn sàng';
       els.mpStatus.classList.add('text-green-500');
     } catch (err) {
-      console.warn('MediaPipe load failed', err);
+      console.warn('MediaPipe failed', err);
       state.mpReady = false;
-      els.mpStatus.textContent = '⚠️ Face Tracking không khả dụng (vẫn dùng được filter thường)';
+      els.mpStatus.textContent = '⚠️ Face Tracking không khả dụng (vẫn dùng được filter)';
       els.mpStatus.classList.add('text-amber-500');
     }
   }
-
-  // Start loading immediately
   initMediaPipe();
 
   // ========== HELPERS ==========
@@ -383,9 +393,11 @@
   // ========== FILTER UI ==========
   function getCSSFilterString() {
     const p = state.pro;
-    const sepia = p.w > 0 ? (p.w / 100) * 0.4 : 0;
-    const hue = p.w < 0 ? p.w * 0.3 : 0;
-    const blur = (['softskin','dreamy','fairydust'].includes(state.filter) && p.sm > 30) ? ' blur(0.5px)' : '';
+    const sepia = p.w > 0 ? (p.w / 100) * 0.42 : 0;
+    const hue = p.w < 0 ? p.w * 0.32 : 0;
+    // blur nhẹ khi smooth cao + filter beauty
+    const needBlur = p.sm > 40 && ['softskin','softglow','angel','pinkmist','dreamy','fairydust'].includes(state.filter);
+    const blur = needBlur ? ` blur(${0.4 + (p.sm - 40) / 120}px)` : '';
     return `brightness(${p.b/100}) contrast(${p.c/100}) saturate(${p.s/100}) sepia(${sepia}) hue-rotate(${hue}deg)${blur}`;
   }
 
@@ -404,45 +416,53 @@
 
   function applyFilterUI() {
     els.video.style.filter = getCSSFilterString();
+    state.needTracking = TRACKING_FILTERS.has(state.filter);
 
-    const show = ['bunny','sparkle','hearts','flowercrown','fairydust','catears'].includes(state.filter);
-    els.liveOverlay.classList.toggle('hidden', !show);
-    els.liveBunny.classList.toggle('hidden', state.filter !== 'bunny');
+    const showLive = ['sparkle','fairydust','hearts','flowercrown','cherry'].includes(state.filter);
+    els.liveOverlay.classList.toggle('hidden', !showLive);
     els.liveSparkles.classList.toggle('hidden', !['sparkle','fairydust'].includes(state.filter));
     els.liveHearts.classList.toggle('hidden', state.filter !== 'hearts');
-    els.liveFlowers.classList.toggle('hidden', !['flowercrown','fairydust'].includes(state.filter));
+    els.liveFlowers.classList.toggle('hidden', !['flowercrown','cherry','fairydust'].includes(state.filter));
+
+    // clear overlay khi không cần tracking
+    if (!state.needTracking) {
+      const ctx = els.overlayCanvas.getContext('2d');
+      ctx && ctx.clearRect(0, 0, els.overlayCanvas.width, els.overlayCanvas.height);
+      state.faceLandmarks = null;
+      state.faceBox = null;
+    }
   }
 
-  // ========== FACE DETECTION LOOP ==========
+  // ========== FACE DETECTION (tối ưu) ==========
   function startDetectLoop() {
-    const loop = () => {
+    const loop = (time) => {
       if (!state.stream || els.cameraScreen.style.display === 'none') return;
 
-      if (state.mpReady && faceLandmarker && els.video.readyState >= 2) {
-        const now = performance.now();
-        if (now - state.lastDetectTime > 45) { // ~22fps detection
+      // Chỉ detect khi cần tracking + không đang chụp
+      if (state.mpReady && faceLandmarker && state.needTracking && !state.busy && els.video.readyState >= 2) {
+        if (time - state.lastDetectTime > state.detectInterval) {
           try {
-            const result = faceLandmarker.detectForVideo(els.video, now);
+            const result = faceLandmarker.detectForVideo(els.video, time);
             if (result.faceLandmarks?.length) {
               state.faceLandmarks = result.faceLandmarks[0];
-              // simple bounding box
-              let minX=1, minY=1, maxX=0, maxY=0;
-              state.faceLandmarks.forEach(p => {
-                minX = Math.min(minX, p.x);
-                minY = Math.min(minY, p.y);
-                maxX = Math.max(maxX, p.x);
-                maxY = Math.max(maxY, p.y);
-              });
+              let minX = 1, minY = 1, maxX = 0, maxY = 0;
+              for (const p of state.faceLandmarks) {
+                if (p.x < minX) minX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y > maxY) maxY = p.y;
+              }
               state.faceBox = { minX, minY, maxX, maxY };
             } else {
               state.faceLandmarks = null;
               state.faceBox = null;
             }
-            state.lastDetectTime = now;
-          } catch(e) {}
+            state.lastDetectTime = time;
+          } catch (e) {}
         }
         drawOverlay();
       }
+
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
@@ -453,19 +473,18 @@
     const ctx = canvas.getContext('2d');
     const vw = els.video.videoWidth || 640;
     const vh = els.video.videoHeight || 480;
+
     if (canvas.width !== vw || canvas.height !== vh) {
       canvas.width = vw;
       canvas.height = vh;
     }
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, vw, vh);
 
     if (!state.faceLandmarks || !state.faceBox) return;
 
     const lm = state.faceLandmarks;
-    const box = state.faceBox;
     const isMirrored = els.video.classList.contains('scale-x-[-1]');
 
-    // Helper: landmark to pixel
     function pt(idx) {
       const p = lm[idx];
       let x = p.x * vw;
@@ -473,35 +492,28 @@
       return { x, y: p.y * vh };
     }
 
-    // Key points (approximate useful indices for FaceLandmarker)
-    // 10 = forehead top-ish, 152 = chin, 234/454 = cheeks, 33/263 = eyes outer
+    // Useful landmarks
     const forehead = pt(10);
-    const leftEye = pt(33);
+    const leftEye  = pt(33);
     const rightEye = pt(263);
-    const nose = pt(1);
+    const faceW = (state.faceBox.maxX - state.faceBox.minX) * vw;
+    const faceH = (state.faceBox.maxY - state.faceBox.minY) * vh;
 
-    const faceW = (box.maxX - box.minX) * vw;
-    const faceH = (box.maxY - box.minY) * vh;
-
-    // Draw effects based on filter
     if (state.filter === 'bunny' || state.filter === 'catears') {
-      const earH = faceH * 0.55;
-      const earW = faceW * 0.22;
-      const offsetY = faceH * 0.35;
-
-      // left ear
-      drawEar(ctx, leftEye.x - faceW*0.15, forehead.y - offsetY, earW, earH, -0.2, state.filter === 'catears');
-      // right ear
-      drawEar(ctx, rightEye.x + faceW*0.15, forehead.y - offsetY, earW, earH, 0.2, state.filter === 'catears');
+      const earH = faceH * 0.52;
+      const earW = faceW * 0.20;
+      const offsetY = faceH * 0.32;
+      drawEar(ctx, leftEye.x - faceW * 0.12, forehead.y - offsetY, earW, earH, -0.18, state.filter === 'catears');
+      drawEar(ctx, rightEye.x + faceW * 0.12, forehead.y - offsetY, earW, earH, 0.18, state.filter === 'catears');
     }
 
     if (state.filter === 'flowercrown') {
-      drawFlowerCrown(ctx, forehead.x, forehead.y - faceH*0.08, faceW * 0.9);
+      drawFlowerCrown(ctx, forehead.x, forehead.y - faceH * 0.06, faceW * 0.95);
     }
 
     if (state.filter === 'hearts') {
-      drawHeart(ctx, leftEye.x - 30, leftEye.y - 40, 22, '#f472b6');
-      drawHeart(ctx, rightEye.x + 30, rightEye.y - 40, 22, '#fb7185');
+      drawHeart(ctx, leftEye.x - 28, leftEye.y - 38, 20, '#f472b6');
+      drawHeart(ctx, rightEye.x + 28, rightEye.y - 38, 20, '#fb7185');
     }
   }
 
@@ -509,44 +521,42 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(rot);
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = isCat ? '#f9a8d4' : '#f472b6';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
     if (isCat) {
-      // triangle cat ear
-      ctx.moveTo(0, -h/2);
-      ctx.lineTo(-w/2, h/2);
-      ctx.lineTo(w/2, h/2);
+      ctx.moveTo(0, -h / 2);
+      ctx.lineTo(-w / 2, h / 2);
+      ctx.lineTo(w / 2, h / 2);
       ctx.closePath();
     } else {
-      ctx.ellipse(0, 0, w/2, h/2, 0, 0, Math.PI*2);
+      ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
     }
     ctx.fill();
     ctx.stroke();
-    // inner
     ctx.fillStyle = '#fbcfe8';
     ctx.beginPath();
     if (isCat) {
-      ctx.moveTo(0, -h/3);
-      ctx.lineTo(-w/4, h/3);
-      ctx.lineTo(w/4, h/3);
+      ctx.moveTo(0, -h / 3.2);
+      ctx.lineTo(-w / 4.2, h / 3.2);
+      ctx.lineTo(w / 4.2, h / 3.2);
       ctx.closePath();
     } else {
-      ctx.ellipse(0, 0, w/4, h/3, 0, 0, Math.PI*2);
+      ctx.ellipse(0, 0, w / 4, h / 3.1, 0, 0, Math.PI * 2);
     }
     ctx.fill();
     ctx.restore();
   }
 
   function drawFlowerCrown(ctx, cx, cy, width) {
-    const colors = ['#f9a8d4','#fbcfe8','#fda4af','#f0abfc','#c4b5fd'];
-    for (let i = 0; i < 7; i++) {
-      const t = i / 6;
-      const x = cx - width/2 + t * width;
-      const y = cy + Math.sin(t * Math.PI) * 12;
+    const colors = ['#f9a8d4', '#fbcfe8', '#fda4af', '#f0abfc', '#c4b5fd', '#fecdd3'];
+    for (let i = 0; i < 8; i++) {
+      const t = i / 7;
+      const x = cx - width / 2 + t * width;
+      const y = cy + Math.sin(t * Math.PI) * 11;
       ctx.beginPath();
-      ctx.arc(x, y, 10 + (i%2)*3, 0, Math.PI*2);
+      ctx.arc(x, y, 9 + (i % 2) * 3, 0, Math.PI * 2);
       ctx.fillStyle = colors[i % colors.length];
       ctx.fill();
     }
@@ -556,18 +566,18 @@
     ctx.save();
     ctx.fillStyle = color;
     ctx.shadowColor = color;
-    ctx.shadowBlur = 8;
+    ctx.shadowBlur = 7;
     ctx.beginPath();
-    ctx.moveTo(x, y + size*0.3);
-    ctx.bezierCurveTo(x, y, x - size/2, y, x - size/2, y + size*0.3);
-    ctx.bezierCurveTo(x - size/2, y + (size+size*0.3)/2, x, y + (size+size*0.5)/2, x, y + size);
-    ctx.bezierCurveTo(x, y + (size+size*0.5)/2, x + size/2, y + (size+size*0.3)/2, x + size/2, y + size*0.3);
-    ctx.bezierCurveTo(x + size/2, y, x, y, x, y + size*0.3);
+    ctx.moveTo(x, y + size * 0.3);
+    ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + size * 0.3);
+    ctx.bezierCurveTo(x - size / 2, y + (size + size * 0.3) / 2, x, y + (size + size * 0.5) / 2, x, y + size);
+    ctx.bezierCurveTo(x, y + (size + size * 0.5) / 2, x + size / 2, y + (size + size * 0.3) / 2, x + size / 2, y + size * 0.3);
+    ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + size * 0.3);
     ctx.fill();
     ctx.restore();
   }
 
-  // ========== CAPTURE ==========
+  // ========== CAPTURE + STRONG SOFT SKIN ==========
   function grabFrame() {
     const vw = els.video.videoWidth || 1280;
     const vh = els.video.videoHeight || 720;
@@ -575,70 +585,86 @@
     const srcRatio = vw / vh;
     let sx, sy, sw, sh;
     if (srcRatio > targetRatio) {
-      sh = vh; sw = vh * targetRatio; sx = (vw - sw)/2; sy = 0;
+      sh = vh; sw = vh * targetRatio; sx = (vw - sw) / 2; sy = 0;
     } else {
-      sw = vw; sh = vw / targetRatio; sx = 0; sy = (vh - sh)/2;
+      sw = vw; sh = vw / targetRatio; sx = 0; sy = (vh - sh) / 2;
     }
 
     const c = document.createElement('canvas');
-    c.width = FRAME_W; c.height = FRAME_H;
+    c.width = FRAME_W;
+    c.height = FRAME_H;
     const ctx = c.getContext('2d');
 
-    // base draw with filter
+    // 1. Draw with CSS filter
     ctx.filter = getCSSFilterString();
     ctx.drawImage(els.video, sx, sy, sw, sh, 0, 0, FRAME_W, FRAME_H);
     ctx.filter = 'none';
 
-    // === Soft Skin smoothing (approximate) ===
-    if (state.pro.sm > 15) {
-      applySoftSkin(ctx, FRAME_W, FRAME_H, state.pro.sm / 100);
+    // 2. Strong soft-skin pass
+    if (state.pro.sm > 8) {
+      applyStrongSoftSkin(ctx, FRAME_W, FRAME_H, state.pro.sm / 100);
     }
 
-    // decorative overlays on final frame
-    if (['sparkle','fairydust'].includes(state.filter)) {
-      drawStar(ctx, FRAME_W*0.15, FRAME_H*0.18, 4, 26, 10);
-      drawStar(ctx, FRAME_W*0.82, FRAME_H*0.14, 4, 30, 12);
-      drawStar(ctx, FRAME_W*0.88, FRAME_H*0.72, 4, 22, 9);
-      drawStar(ctx, FRAME_W*0.12, FRAME_H*0.78, 4, 24, 10);
+    // 3. Decorative elements
+    if (['sparkle', 'fairydust'].includes(state.filter)) {
+      drawStar(ctx, FRAME_W * 0.14, FRAME_H * 0.17, 4, 26, 10);
+      drawStar(ctx, FRAME_W * 0.83, FRAME_H * 0.13, 4, 30, 12);
+      drawStar(ctx, FRAME_W * 0.88, FRAME_H * 0.73, 4, 22, 9);
+      drawStar(ctx, FRAME_W * 0.11, FRAME_H * 0.79, 4, 24, 10);
     }
 
-    if (state.filter === 'bunny' || state.filter === 'catears') {
-      // fallback static ears if no face tracking at capture time
-      if (!state.faceLandmarks) {
-        drawBunnyEarsStatic(ctx, FRAME_W, FRAME_H, state.filter === 'catears');
-      }
+    if ((state.filter === 'bunny' || state.filter === 'catears') && !state.faceLandmarks) {
+      drawBunnyEarsStatic(ctx, FRAME_W, FRAME_H, state.filter === 'catears');
     }
 
     if (state.filter === 'hearts') {
-      drawHeart(ctx, FRAME_W*0.18, FRAME_H*0.15, 42, '#f472b6');
-      drawHeart(ctx, FRAME_W*0.78, FRAME_H*0.12, 50, '#fb7185');
-      drawHeart(ctx, FRAME_W*0.85, FRAME_H*0.75, 36, '#f9a8d4');
+      drawHeart(ctx, FRAME_W * 0.17, FRAME_H * 0.14, 40, '#f472b6');
+      drawHeart(ctx, FRAME_W * 0.79, FRAME_H * 0.11, 48, '#fb7185');
+      drawHeart(ctx, FRAME_W * 0.86, FRAME_H * 0.76, 34, '#f9a8d4');
     }
 
     return c;
   }
 
-  // Simple soft-skin approximation (blur + blend)
-  function applySoftSkin(ctx, w, h, strength) {
-    // Create a slightly blurred version
-    const temp = document.createElement('canvas');
-    temp.width = w; temp.height = h;
-    const tctx = temp.getContext('2d');
-    tctx.filter = `blur(${2 + strength * 4}px)`;
-    tctx.drawImage(ctx.canvas, 0, 0);
-    tctx.filter = 'none';
+  // Soft skin mạnh hơn (2 pass + pink lift)
+  function applyStrongSoftSkin(ctx, w, h, strength) {
+    // Pass 1: medium blur
+    const temp1 = document.createElement('canvas');
+    temp1.width = w;
+    temp1.height = h;
+    const t1 = temp1.getContext('2d');
+    const blur1 = 1.8 + strength * 5.5;
+    t1.filter = `blur(${blur1}px)`;
+    t1.drawImage(ctx.canvas, 0, 0);
+    t1.filter = 'none';
 
-    // Soft light blend only in center (face area approximation)
     ctx.save();
-    ctx.globalAlpha = 0.25 + strength * 0.45;
+    ctx.globalAlpha = 0.22 + strength * 0.38;
     ctx.globalCompositeOperation = 'soft-light';
-    ctx.drawImage(temp, 0, 0);
+    ctx.drawImage(temp1, 0, 0);
     ctx.restore();
 
-    // Extra brightness lift for skin
+    // Pass 2: lighter blur for extra smoothness
+    if (strength > 0.45) {
+      const temp2 = document.createElement('canvas');
+      temp2.width = w;
+      temp2.height = h;
+      const t2 = temp2.getContext('2d');
+      t2.filter = `blur(${1.2 + strength * 3}px)`;
+      t2.drawImage(ctx.canvas, 0, 0);
+      t2.filter = 'none';
+
+      ctx.save();
+      ctx.globalAlpha = 0.12 + (strength - 0.45) * 0.35;
+      ctx.globalCompositeOperation = 'soft-light';
+      ctx.drawImage(temp2, 0, 0);
+      ctx.restore();
+    }
+
+    // Pink / brightness lift
     ctx.save();
-    ctx.globalAlpha = 0.12 + strength * 0.15;
-    ctx.fillStyle = 'rgba(255, 230, 240, 1)';
+    ctx.globalAlpha = 0.08 + strength * 0.18;
+    ctx.fillStyle = 'rgba(255, 228, 240, 1)';
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
   }
@@ -657,7 +683,7 @@
     ctx.closePath();
     ctx.fillStyle = '#fef08a';
     ctx.shadowColor = '#fde047';
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = 11;
     ctx.fill();
     ctx.shadowBlur = 0;
   }
@@ -666,23 +692,21 @@
     ctx.save();
     ctx.fillStyle = '#fff';
     ctx.strokeStyle = '#f472b6';
-    ctx.lineWidth = 8;
-    // left
+    ctx.lineWidth = 7;
     ctx.beginPath();
-    ctx.ellipse(w*0.35, h*0.16, w*0.08, h*0.18, -0.15, 0, Math.PI*2);
+    ctx.ellipse(w * 0.35, h * 0.16, w * 0.08, h * 0.18, -0.15, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fbcfe8';
     ctx.beginPath();
-    ctx.ellipse(w*0.35, h*0.16, w*0.04, h*0.11, -0.15, 0, Math.PI*2);
+    ctx.ellipse(w * 0.35, h * 0.16, w * 0.04, h * 0.11, -0.15, 0, Math.PI * 2);
     ctx.fill();
-    // right
     ctx.fillStyle = '#fff';
     ctx.beginPath();
-    ctx.ellipse(w*0.65, h*0.16, w*0.08, h*0.18, 0.15, 0, Math.PI*2);
+    ctx.ellipse(w * 0.65, h * 0.16, w * 0.08, h * 0.18, 0.15, 0, Math.PI * 2);
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fbcfe8';
     ctx.beginPath();
-    ctx.ellipse(w*0.65, h*0.16, w*0.04, h*0.11, 0.15, 0, Math.PI*2);
+    ctx.ellipse(w * 0.65, h * 0.16, w * 0.04, h * 0.11, 0.15, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -722,7 +746,7 @@
     updateSliderUI();
     applyFilterUI();
   }
-  ['rSmooth','rBrightness','rContrast','rSaturate','rWarmth'].forEach(k => {
+  ['rSmooth', 'rBrightness', 'rContrast', 'rSaturate', 'rWarmth'].forEach(k => {
     els[k].addEventListener('input', onSliderChange);
   });
 
@@ -759,7 +783,7 @@
 
   function fireFlash() {
     els.flash.style.opacity = '1';
-    setTimeout(() => els.flash.style.opacity = '0', 200);
+    setTimeout(() => els.flash.style.opacity = '0', 180);
   }
 
   function countdownThen(seconds, cb) {
@@ -768,7 +792,7 @@
       if (n <= 0) { els.countdown.innerHTML = ''; cb(); return; }
       els.countdown.innerHTML = n;
       n--;
-      setTimeout(tick, 800);
+      setTimeout(tick, 780);
     })();
   }
 
@@ -796,7 +820,7 @@
           state.shots.push(grabFrame());
           if (state.shots.length < total) nextShot();
           else finishCapture();
-        }, 120);
+        }, 100);
       });
     }
     nextShot();
@@ -805,16 +829,16 @@
   function timestamp() {
     const d = new Date();
     const p = n => (n < 10 ? '0' : '') + n;
-    return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
   }
 
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
-    ctx.moveTo(x+r, y);
-    ctx.arcTo(x+w, y, x+w, y+h, r);
-    ctx.arcTo(x+w, y+h, x, y+h, r);
-    ctx.arcTo(x, y+h, x, y, r);
-    ctx.arcTo(x, y, x+w, y, r);
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
 
@@ -831,10 +855,11 @@
   function composeFinal() {
     const margin = 40, gap = 24, side = 34, footer = 100;
     const n = state.shots.length;
-    const W = FRAME_W + side*2 + margin*2;
-    const H = margin + n*FRAME_H + (n-1)*gap + margin + footer;
+    const W = FRAME_W + side * 2 + margin * 2;
+    const H = margin + n * FRAME_H + (n - 1) * gap + margin + footer;
     const c = document.createElement('canvas');
-    c.width = W; c.height = H;
+    c.width = W;
+    c.height = H;
     const ctx = c.getContext('2d');
 
     const grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -846,35 +871,34 @@
     roundRect(ctx, 0, 0, W, H, 28);
     ctx.fill();
 
-    // soft decorative circles
     ctx.fillStyle = 'rgba(251,207,232,0.4)';
-    ctx.beginPath(); ctx.arc(W*0.12, H*0.08, 55, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(W*0.9, H*0.1, 40, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W * 0.12, H * 0.08, 55, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W * 0.9, H * 0.1, 40, 0, Math.PI * 2); ctx.fill();
 
     let y = margin;
     for (let i = 0; i < n; i++) {
       ctx.fillStyle = '#fff';
-      roundRect(ctx, margin+side-6, y-6, FRAME_W+12, FRAME_H+12, 16);
+      roundRect(ctx, margin + side - 6, y - 6, FRAME_W + 12, FRAME_H + 12, 16);
       ctx.fill();
       ctx.save();
-      roundRect(ctx, margin+side, y, FRAME_W, FRAME_H, 12);
+      roundRect(ctx, margin + side, y, FRAME_W, FRAME_H, 12);
       ctx.clip();
-      ctx.drawImage(state.shots[i], margin+side, y);
+      ctx.drawImage(state.shots[i], margin + side, y);
       ctx.restore();
       y += FRAME_H + gap;
     }
 
-    const photosBottom = margin + n*FRAME_H + (n-1)*gap;
-    drawSprocketColumn(ctx, margin+10, margin, photosBottom, 14, 22, 16);
-    drawSprocketColumn(ctx, margin+side+FRAME_W+10, margin, photosBottom, 14, 22, 16);
+    const photosBottom = margin + n * FRAME_H + (n - 1) * gap;
+    drawSprocketColumn(ctx, margin + 10, margin, photosBottom, 14, 22, 16);
+    drawSprocketColumn(ctx, margin + side + FRAME_W + 10, margin, photosBottom, 14, 22, 16);
 
     ctx.fillStyle = '#9d174d';
     ctx.font = 'bold 34px Fredoka, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(BRAND_TEXT, W/2, H - 52);
+    ctx.fillText(BRAND_TEXT, W / 2, H - 52);
     ctx.fillStyle = '#be185d';
     ctx.font = '18px Quicksand, sans-serif';
-    ctx.fillText(new Date().toLocaleDateString('vi-VN'), W/2, H - 22);
+    ctx.fillText(new Date().toLocaleDateString('vi-VN'), W / 2, H - 22);
 
     return c;
   }
@@ -905,7 +929,7 @@
     });
   });
 
-  // init
+  // Init
   updateSliderUI();
 })();
 </script>
